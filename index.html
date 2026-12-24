@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKR Billing</title>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<header class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <span class="brand-mark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 2v6h6"/>
+      <path d="M8 13h8"/>
+      <path d="M8 17h5"/>
+    </svg>
+    <span>JKR Billing</span>
+  </span>
+  <span id="auth-bar" class="hide" style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400">
+    <span id="auth-email" style="opacity:.9"></span>
+    <button id="signout-btn" class="btn s" style="padding:5px 10px;font-size:12px">Sign out</button>
+  </span>
+</header>
+
+<div id="banner" class="noprint hide" style="max-width:900px;margin:10px auto 0;padding:0 12px"></div>
+
+<section id="loading-view" class="noprint" style="max-width:440px;margin:40px auto;padding:0 12px">
+  <div class="card" style="text-align:center">
+    <b>Loading JKR Billing…</b>
+    <p class="mu" id="loading-msg" style="margin:6px 0 0">Connecting to your account…</p>
+  </div>
+</section>
+
+<section id="auth-view" class="noprint hide" style="max-width:440px;margin:32px auto;padding:0 12px">
+  <div class="card">
+    <b id="auth-title" style="font-size:16px">Sign in to JKR Billing</b>
+    <p class="mu" id="auth-sub" style="margin:4px 0 10px">Sign in with your email and password to access your business records.</p>
+    <form id="auth-form">
+      <label for="auth-in-email">Email</label>
+      <input id="auth-in-email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="auth-in-pass">Password</label>
+      <input id="auth-in-pass" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters">
+      <div id="auth-err" class="mu hide" style="color:#b42318;margin-top:8px"></div>
+      <div class="btns">
+        <button type="submit" class="btn" id="auth-submit">Sign in</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="set-password-view" class="noprint hide" style="max-width:440px;margin:32px auto;padding:0 12px">
+  <div class="card">
+    <b style="font-size:16px">Set your password</b>
+    <p class="mu" style="margin:4px 0 10px">Choose a password for your JKR Billing account to finish setup.</p>
+    <form id="set-pass-form">
+      <label for="set-pass-1">New password</label>
+      <input id="set-pass-1" type="password" autocomplete="new-password" required minlength="6" placeholder="Minimum 6 characters">
+      <label for="set-pass-2">Confirm password</label>
+      <input id="set-pass-2" type="password" autocomplete="new-password" required minlength="6" placeholder="Re-enter password">
+      <div id="set-pass-err" class="mu hide" style="color:#b42318;margin-top:8px"></div>
+      <div class="btns">
+        <button type="submit" class="btn" id="set-pass-submit">Save password &amp; continue</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="app-shell" class="hide">
+<nav class="noprint">
+<button data-t="new" class="on">New bill</button><button data-t="hist">History</button><button data-t="svc" id="nav-svc" class="hide">Services</button><button data-t="cli" id="nav-cli" class="hide">Clients</button><button data-t="me" id="nav-me" class="hide">My details</button><button data-t="team" id="nav-team" class="hide">Team</button>
+</nav>
+<main>
+<div id="migrate-banner" class="card noprint hide">
+  <b>Local browser data found</b>
+  <p class="mu" id="migrate-summary" style="margin:4px 0 8px"></p>
+  <div class="btns" style="margin-top:0">
+    <button class="btn" id="migrate-run">Import to cloud</button>
+    <button class="btn s" id="migrate-dismiss">Dismiss</button>
+  </div>
+</div>
+
+<section id="new">
+ <div class="card noprint">
+  <label>Client</label><select id="cl"></select>
+  <div class="row"><div><label>Bill no.</label><input id="no"></div><div><label>Date</label><input id="dt" type="date"></div></div>
+  <label>Services</label><div id="items"></div>
+  <div class="btns" style="margin-top:0"><button class="btn s" id="addi">+ Add line</button><button class="btn s" id="fee">Monthly GST filing</button></div>
+  <select id="sp" style="margin-top:8px"></select>
+  <div class="row"><div><label>Discount (₹)</label><input id="disc" type="number" min="0" placeholder="0"></div><div><label>Note (optional)</label><input id="note" placeholder="e.g. Payment via UPI"></div></div>
+  <div class="btns"><button class="btn" id="pr">Save &amp; Print / PDF</button><button class="btn s" id="sv">Save only</button><button class="btn s" id="wa">Share on WhatsApp</button><button class="btn s" id="nw">New bill</button></div>
+ </div>
+ <div class="card"><div id="paper"></div></div>
+</section>
+<section id="hist" class="hide"><div class="card"><input id="q" class="noprint" placeholder="Search bills…"><div id="hl"></div></div></section>
+<section id="svc" class="hide">
+ <div class="card"><b>Add a service</b>
+  <div class="row"><div style="flex:3"><label>Service name</label><input id="sn"></div><div><label>Default price (₹)</label><input id="sa" type="number"></div></div>
+  <div class="btns"><button class="btn" id="sadd">Add service</button><button class="btn s hide" id="sseed">Load standard services</button></div></div>
+ <div class="card"><b>Your services</b><p class="mu">Edit a name or price and it saves by itself. These appear in the “Add a service” list when you make a bill.</p><div id="sl"></div></div>
+</section>
+<section id="cli" class="hide">
+ <div class="card"><b>Add / edit client</b>
+  <input type="hidden" id="ci">
+  <label>Name</label><input id="cn"><label>Proprietor (optional)</label><input id="cp">
+  <label>Address</label><textarea id="ca" rows="2" placeholder="Door no., street, area, city, PIN"></textarea>
+  <div class="row"><div><label>City</label><input id="cc"></div><div><label>Monthly fee (₹)</label><input id="cf" type="number"></div></div>
+  <label>GSTIN</label><input id="cg" style="text-transform:uppercase">
+  <div class="btns"><button class="btn" id="cs">Save client</button><button class="btn s" id="cx">Clear</button></div></div>
+ <div class="card"><div id="cll"></div></div>
+ <div class="card"><b>Backup</b><p class="mu">Your data is stored securely in your cloud account. Download a JSON backup anytime, or restore/import a backup file.</p>
+  <div class="btns"><button class="btn s" id="ex">Download backup</button><button class="btn s" id="im">Restore backup</button><button class="btn s hide" id="im-local">Import local browser data</button><input type="file" id="imf" accept=".json" class="hide"></div></div>
+</section>
+<section id="me" class="hide"><div class="card"><b>Your business details</b><div id="mef"></div><div class="btns"><button class="btn" id="mes">Save</button></div></div></section>
+<section id="team" class="hide">
+ <div class="card"><b>Invite employee</b>
+  <p class="mu">Send an email invitation so an employee can set their own password and access this JKR Billing workspace.</p>
+  <form id="team-invite-form">
+   <div class="row">
+    <div style="flex:2"><label for="team-email">Employee email</label><input id="team-email" type="email" required placeholder="staff@example.com"></div>
+    <div><label for="team-role">Role</label><select id="team-role"><option value="employee">Employee</option><option value="admin">Administrator</option></select></div>
+   </div>
+   <div class="btns"><button type="submit" class="btn" id="team-invite-btn">Send invite</button></div>
+  </form>
+ </div>
+ <div class="card"><b>Team members</b>
+  <p class="mu">Removing an employee revokes their access to this business immediately. Their Auth login remains in Supabase Auth unless deleted there.</p>
+  <div id="team-list"></div>
+ </div>
+</section>
+</main>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
