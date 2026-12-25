@@ -173,12 +173,12 @@ function paper(b) {
   const extras = [cfg.deliveryExtra1, cfg.deliveryExtra2, cfg.deliveryExtra3];
   const mid = Math.ceil(S.services.length / 2);
   const svcCols = [S.services.slice(0, mid), S.services.slice(mid)].filter((c) => c.length);
-  return `<div style="text-align:center;font-weight:700;font-size:17px;letter-spacing:1px;margin-bottom:4px">INVOICE</div>
+  return `<div style="text-align:center;font-weight:700;font-size:17px;letter-spacing:1px;margin-bottom:4px">BILL</div>
  <div class="tx">
  <div class="g bb">
   <div class="br" style="flex:0 0 60%;width:60%;display:flex;gap:10px;align-items:center">${m.logo ? `<img src="${m.logo}" style="height:84px;max-width:110px;object-fit:contain">` : ''}<div><b style="font-size:15px">${ESC(m.name)}</b><br>${ESC(m.addr)}<br>Ph: ${ESC(m.phone)}<br>E-Mail: ${ESC(m.email)}</div></div>
   <div style="flex:0 0 40%;width:40%;padding:0;display:flex;flex-direction:column">
-   <div class="g bb" style="flex:1"><div class="br" style="flex:0 0 50%;width:50%">Invoice No.<br><b>${ESC(b.no)}</b></div><div style="flex:0 0 50%;width:50%">Dated<br><b>${fd(b.date)}</b></div></div>
+   <div class="g bb" style="flex:1"><div class="br" style="flex:0 0 50%;width:50%">Bill No<br><b>${ESC(b.no)}</b></div><div style="flex:0 0 50%;width:50%">Dated<br><b>${fd(b.date)}</b></div></div>
    <div style="padding:6px 8px">TERMS OF PAYMENT<br><b>${ESC(cfg.termsOfPayment || '—')}</b></div>
   </div>
  </div>
@@ -196,7 +196,7 @@ function paper(b) {
  <tr class="tot"><td></td><td class="r">Total</td><td class="r">₹ ${Number(tot).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td></tr></table>
  <div class="bb" style="border-top:1px solid #000;padding:6px 8px;display:flex;justify-content:space-between;gap:10px"><div>Amount Chargeable (in words)<br><b>INR ${words(tot)} Only</b></div><i style="white-space:nowrap">E. &amp; O.E</i></div>
  <div class="g">
-  <div class="br" style="flex:0 0 60%;width:60%;display:flex;flex-direction:column;gap:8px;align-items:flex-start">${m.qr ? `<div style="text-align:center"><img src="${m.qr}" style="width:100px;height:100px;object-fit:contain;display:block"><b style="font-size:11px">Scan to pay</b></div>` : ''}<div><u>Declaration</u><br>We declare that this invoice shows the actual price of the services described and that all particulars are true and correct.<br><small>${ESC(m.name)} is not registered under GST.</small>${b.note ? `<br><b>${ESC(b.note)}</b>` : ''}</div></div>
+  <div class="br" style="flex:0 0 60%;width:60%;display:flex;flex-direction:column;gap:8px;align-items:flex-start">${m.qr ? `<div style="text-align:center"><img src="${m.qr}" style="width:100px;height:100px;object-fit:contain;display:block"><b style="font-size:11px">Scan to pay</b></div>` : ''}<div><u>Declaration</u><br>We declare that this invoice shows the actual price of the services described and that all particulars are true and correct.${b.note ? `<br><b>${ESC(b.note)}</b>` : ''}</div></div>
   <div style="flex:0 0 40%;width:40%;text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;min-height:135px"><span>for <b>${ESC(m.name)}</b></span>${m.sign ? `<img src="${m.sign}" style="height:105px;width:auto;max-width:100%;object-fit:contain;object-position:right center;align-self:flex-end;margin-bottom:-4px">` : ''}<span>Authorised Signatory</span></div>
  </div></div>
  <div style="text-align:center;font-size:11px;margin-top:4px">This is a Computer Generated Invoice</div>
